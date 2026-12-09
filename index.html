@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[포트폴리오 데모] 비앤씨마켓 67% OFF 타임 롤링 배너 기획전</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+        }
+        .portfolio-demo-bar {
+            background-color: #222;
+            color: #fff;
+            padding: 12px 16px;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.5;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        .portfolio-demo-bar span {
+            color: #ffd43b;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 포트폴리오 상단 안내 바 -->
+<div class="portfolio-demo-bar">
+    <strong>[Portfolio Demo]</strong> 1.2초 간격 즉시 전환(Hard-cut) 롤링 배너 &amp; 스킨 CSS 간섭 차단 레이아웃<br>
+    <span>* 상단 배너가 1.2초마다 겹침이나 어두워짐 없이 즉시 전환되며, 각 배너 클릭 시 지정 상품으로 연결됩니다.</span>
+</div>
+
+<!-- 메이크샵 기획전 상단 배너 (스킨 레이아웃 간섭 방지 버전) -->
+<div style="width:100%; max-width:1000px; margin:0 auto; padding:0; line-height:0; font-size:0; clear:both; box-sizing:border-box; background:#fff;">
+  
+  <!-- 1. 상단 시간차 즉시 전환 영역 (1.2초 간격) -->
+  <div id="promoRollingBanner" style="position:relative; width:100%; overflow:hidden;">
+    <div class="promo-slide-item" style="display:block; width:100%;">
+      <a href="https://www.bncmarket.com/shop/shopdetail.html?branduid=49338" target="_blank" rel="noopener noreferrer" style="display:block; width:100%;">
+        <img src="./banner_1_1.png" alt="기획전 메인 배너 1" style="width:100%; height:auto; display:block; border:0;" />
+      </a>
+    </div>
+    <div class="promo-slide-item" style="display:none; width:100%;">
+      <a href="https://www.bncmarket.com/shop/shopdetail.html?branduid=49483" target="_blank" rel="noopener noreferrer" style="display:block; width:100%;">
+        <img src="./banner_1_2.png" alt="기획전 메인 배너 2" style="width:100%; height:auto; display:block; border:0;" />
+      </a>
+    </div>
+    <div class="promo-slide-item" style="display:none; width:100%;">
+      <a href="https://www.bncmarket.com/shop/shopdetail.html?branduid=49484" target="_blank" rel="noopener noreferrer" style="display:block; width:100%;">
+        <img src="./banner_1_3.png" alt="기획전 메인 배너 3" style="width:100%; height:auto; display:block; border:0;" />
+      </a>
+    </div>
+  </div>
+
+  <!-- 2. 하단 순차 진열 영역 -->
+  <div style="width:100%;">
+    <a href="https://www.bncmarket.com/shop/shopdetail.html?branduid=49338" target="_blank" rel="noopener noreferrer" style="display:block; width:100%;">
+      <img src="./banner_2.png" alt="기획전 상세 2" style="width:100%; height:auto; display:block; border:0;" />
+    </a>
+  </div>
+
+  <div style="width:100%;">
+    <a href="https://www.bncmarket.com/shop/shopdetail.html?branduid=49483" target="_blank" rel="noopener noreferrer" style="display:block; width:100%;">
+      <img src="./banner_3.png" alt="기획전 상세 3" style="width:100%; height:auto; display:block; border:0;" />
+    </a>
+  </div>
+
+  <div style="width:100%;">
+    <a href="https://www.bncmarket.com/shop/shopdetail.html?branduid=49484" target="_blank" rel="noopener noreferrer" style="display:block; width:100%;">
+      <img src="./banner_4.png" alt="기획전 상세 4" style="width:100%; height:auto; display:block; border:0;" />
+    </a>
+  </div>
+
+</div>
+
+<script>
+  (function() {
+    var box = document.getElementById('promoRollingBanner');
+    if (!box) return;
+    var slides = box.getElementsByClassName('promo-slide-item');
+    var currentIndex = 0;
+    var intervalTime = 1200;
+
+    if (slides.length > 1) {
+      setInterval(function() {
+        slides[currentIndex].style.display = 'none';
+        currentIndex = (currentIndex + 1) % slides.length;
+        slides[currentIndex].style.display = 'block';
+      }, intervalTime);
+    }
+  })();
+</script>
+
+</body>
+</html>
